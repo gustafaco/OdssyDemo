@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a1a2e">
+    <title>Oddsy - Predicción Deportiva</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash" class="splash">
+        <div class="splash-content">
+            <div class="logo-splash">⚽</div>
+            <h1 class="app-name">Oddsy</h1>
+            <p class="tagline">Tu plataforma de predicciones deportivas</p>
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="app hidden">
+        <!-- Header -->
+        <header class="header">
+            <button class="menu-btn" id="menuBtn">☰</button>
+            <h1 class="header-title">Oddsy</h1>
+            <div class="header-actions">
+                <button class="notification-btn" onclick="switchView('notifications')">
+                    🔔
+                    <span class="notification-dot"></span>
+                </button>
+                <div class="user-avatar">
+                    <span>JD</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Side Menu -->
+        <div id="sideMenu" class="side-menu">
+            <div class="menu-header">
+                <div class="menu-user">
+                    <div class="menu-avatar">JD</div>
+                    <div class="menu-user-info">
+                        <h3>Juan Pérez</h3>
+                        <p>@juanperez</p>
+                    </div>
+                </div>
+                <button class="close-menu" id="closeMenu">✕</button>
+            </div>
+            <nav class="menu-nav">
+                <a href="#" class="menu-item active" data-view="home">
+                    <span class="menu-icon">🏠</span>
+                    <span>Inicio</span>
+                </a>
+                <a href="#" class="menu-item" data-view="events">
+                    <span class="menu-icon">🎪</span>
+                    <span>Eventos</span>
+                </a>
+                <a href="#" class="menu-item" data-view="predictions">
+                    <span class="menu-icon">🎯</span>
+                    <span>Mis Predicciones</span>
+                </a>
+                <a href="#" class="menu-item" data-view="groups">
+                    <span class="menu-icon">👥</span>
+                    <span>Grupos</span>
+                </a>
+                <a href="#" class="menu-item" data-view="ranking">
+                    <span class="menu-icon">🏆</span>
+                    <span>Ranking</span>
+                </a>
+                <a href="#" class="menu-item" data-view="notifications">
+                    <span class="menu-icon">🔔</span>
+                    <span>Notificaciones</span>
+                    <span class="notification-badge">3</span>
+                </a>
+                <a href="#" class="menu-item" data-view="profile">
+                    <span class="menu-icon">👤</span>
+                    <span>Perfil</span>
+                </a>
+            </nav>
+            <div class="menu-footer">
+                <a href="#" class="menu-item" data-view="settings">
+                    <span class="menu-icon">⚙️</span>
+                    <span>Configuración</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu Overlay -->
+        <div id="menuOverlay" class="menu-overlay"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home View -->
+            <div id="homeView" class="view active">
+                <!-- User Stats Card -->
+                <div class="stats-card">
+                    <div class="stat-item">
+                        <div class="stat-value">156</div>
+                        <div class="stat-label">Puntos</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-value">#24</div>
+                        <div class="stat-label">Ranking</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-value">78%</div>
+                        <div class="stat-label">Aciertos</div>
+                    </div>
+                </div>
+
+                <!-- Featured Match -->
+                <div class="section">
+                    <div class="section-header">
+                        <h2>Partido Destacado</h2>
+                        <span class="live-badge">🔴 EN VIVO</span>
+                    </div>
+                    <div class="match-card featured">
+                        <div class="match-header">
+                            <span class="match-league">⚽ Copa Mundial 2026</span>
+                            <span class="match-time">45' + 2</span>
+                        </div>
+                        <div class="match-teams">
+                            <div class="team">
+                                <div class="team-flag">🇦🇷</div>
+                                <div class="team-name">Argentina</div>
+                                <div class="team-score">2</div>
+                            </div>
+                            <div class="vs">VS</div>
+                            <div class="team">
+                                <div class="team-flag">🇧🇷</div>
+                                <div class="team-name">Brasil</div>
+                                <div class="team-score">1</div>
+                            </div>
+                        </div>
+                        <div class="prediction-status correct">
+                            <span class="status-icon">✓</span>
+                            <span>Tu predicción va ganando +15 pts</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Matches -->
+                <div class="section">
+                    <div class="section-header">
+                        <h2>Próximos Partidos</h2>
+                        <a href="#" class="see-all">Ver todos →</a>
+                    </div>
+                    <div id="upcomingMatches"></div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="section">
+                    <h2>Estadísticas Recientes</h2>
+                    <div class="quick-stats">
+                        <div class="quick-stat-card">
+                            <div class="quick-stat-icon">✅</div>
+                            <div class="quick-stat-value">12</div>
+                            <div class="quick-stat-label">Aciertos últimos 7 días</div>
+                        </div>
+                        <div class="quick-stat-card">
+                            <div class="quick-stat-icon">🔥</div>
+                            <div class="quick-stat-value">5</div>
+                            <div class="quick-stat-label">Racha actual</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Predictions View -->
+            <div id="predictionsView" class="view">
+                <div class="view-header">
+                    <h2>Mis Predicciones</h2>
+                    <div class="filter-tabs">
+                        <button class="tab active" data-filter="all">Todas</button>
+                        <button class="tab" data-filter="pending">Pendientes</button>
+                        <button class="tab" data-filter="correct">Acertadas</button>
+                    </div>
+                </div>
+                <div id="predictionsList"></div>
+            </div>
+
+            <!-- Groups View -->
+            <div id="groupsView" class="view">
+                <div class="view-header">
+                    <h2>Mis Grupos</h2>
+                    <button class="btn-primary">+ Crear Grupo</button>
+                </div>
+                <div id="groupsList"></div>
+            </div>
+
+            <!-- Ranking View -->
+            <div id="rankingView" class="view">
+                <div class="view-header">
+                    <h2>Ranking Global</h2>
+                    <div class="filter-tabs">
+                        <button class="tab active">Global</button>
+                        <button class="tab">Amigos</button>
+                        <button class="tab">Grupos</button>
+                    </div>
+                </div>
+                <div id="rankingList"></div>
+            </div>
+
+            <!-- Profile View -->
+            <div id="profileView" class="view">
+                <div class="profile-header">
+                    <div class="profile-avatar-large">JD</div>
+                    <h2>Juan Pérez</h2>
+                    <p class="profile-username">@juanperez</p>
+                    <button class="btn-secondary">Editar Perfil</button>
+                </div>
+                <div class="profile-stats-grid">
+                    <div class="profile-stat">
+                        <div class="profile-stat-value">156</div>
+                        <div class="profile-stat-label">Puntos Totales</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-value">89</div>
+                        <div class="profile-stat-label">Predicciones</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-value">78%</div>
+                        <div class="profile-stat-label">Tasa de Acierto</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-value">5</div>
+                        <div class="profile-stat-label">Grupos</div>
+                    </div>
+                </div>
+                <div class="section">
+                    <h3>Logros Recientes</h3>
+                    <div class="achievements">
+                        <div class="achievement-badge">🏆 Experto</div>
+                        <div class="achievement-badge">🔥 Racha de 5</div>
+                        <div class="achievement-badge">⭐ Top 50</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Events View -->
+            <div id="eventsView" class="view">
+                <div class="view-header">
+                    <h2>Eventos Disponibles</h2>
+                </div>
+                <div id="eventsList"></div>
+            </div>
+
+            <!-- Event Hub View -->
+            <div id="eventHubView" class="view">
+                <div class="event-hub-header">
+                    <button class="back-btn" onclick="switchView('events')">← Volver</button>
+                    <div class="event-hub-info">
+                        <h2 id="eventHubTitle">Copa Mundial 2026</h2>
+                        <p id="eventHubDesc">Predice todos los partidos del mundial</p>
+                    </div>
+                    <div class="event-hub-points">
+                        <div class="hub-points-value">450</div>
+                        <div class="hub-points-label">Tus Puntos</div>
+                    </div>
+                </div>
+                <div class="event-hub-actions">
+                    <button class="hub-action-card" onclick="switchView('matchPredictions')">
+                        <div class="hub-action-icon">⚽</div>
+                        <div class="hub-action-title">Predicciones por Partido</div>
+                        <div class="hub-action-desc">Predice resultados de partidos</div>
+                    </button>
+                    <button class="hub-action-card" onclick="switchView('globalPredictions')">
+                        <div class="hub-action-icon">🏆</div>
+                        <div class="hub-action-title">Predicciones Globales</div>
+                        <div class="hub-action-desc">Campeón, Subcampeón, Goleador</div>
+                    </button>
+                    <button class="hub-action-card" onclick="switchView('ranking')">
+                        <div class="hub-action-icon">📊</div>
+                        <div class="hub-action-title">Ranking del Evento</div>
+                        <div class="hub-action-desc">Ver clasificación general</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Match Predictions View -->
+            <div id="matchPredictionsView" class="view">
+                <div class="subview-header">
+                    <button class="back-btn" onclick="switchView('eventHub')">← Volver</button>
+                    <h2>Predicciones por Partido</h2>
+                </div>
+                <div class="phase-tabs" id="phaseTabs"></div>
+                <div id="matchesByPhase"></div>
+            </div>
+
+            <!-- Global Predictions View -->
+            <div id="globalPredictionsView" class="view">
+                <div class="subview-header">
+                    <button class="back-btn" onclick="switchView('eventHub')">← Volver</button>
+                    <h2>Predicciones Globales</h2>
+                </div>
+                <div class="global-predictions-content">
+                    <div class="global-pred-card">
+                        <div class="global-pred-header">
+                            <span class="global-pred-icon">🏆</span>
+                            <h3>Campeón</h3>
+                        </div>
+                        <select class="global-pred-select" id="championSelect">
+                            <option value="">Selecciona un equipo</option>
+                            <option value="ARG">🇦🇷 Argentina</option>
+                            <option value="BRA">🇧🇷 Brasil</option>
+                            <option value="FRA">🇫🇷 Francia</option>
+                            <option value="ESP">🇪🇸 España</option>
+                            <option value="GER">🇩🇪 Alemania</option>
+                        </select>
+                        <div class="current-prediction">Predicción actual: 🇦🇷 Argentina</div>
+                    </div>
+                    <div class="global-pred-card">
+                        <div class="global-pred-header">
+                            <span class="global-pred-icon">🥈</span>
+                            <h3>Subcampeón</h3>
+                        </div>
+                        <select class="global-pred-select" id="runnerUpSelect">
+                            <option value="">Selecciona un equipo</option>
+                            <option value="ARG">🇦🇷 Argentina</option>
+                            <option value="BRA">🇧🇷 Brasil</option>
+                            <option value="FRA">🇫🇷 Francia</option>
+                            <option value="ESP">🇪🇸 España</option>
+                            <option value="GER">🇩🇪 Alemania</option>
+                        </select>
+                        <div class="current-prediction">Predicción actual: 🇧🇷 Brasil</div>
+                    </div>
+                    <div class="global-pred-card">
+                        <div class="global-pred-header">
+                            <span class="global-pred-icon">⚽</span>
+                            <h3>Máximo Goleador</h3>
+                        </div>
+                        <input type="text" class="global-pred-input" placeholder="Nombre del jugador" value="Lionel Messi">
+                        <div class="current-prediction">Predicción actual: Lionel Messi</div>
+                    </div>
+                    <button class="btn-primary full-width" onclick="saveGlobalPredictions()">Guardar Predicciones</button>
+                </div>
+            </div>
+
+            <!-- Group Detail View -->
+            <div id="groupDetailView" class="view">
+                <div class="subview-header">
+                    <button class="back-btn" onclick="switchView('groups')">← Volver</button>
+                    <h2 id="groupDetailName">Amigos del Fútbol</h2>
+                </div>
+                <div class="group-detail-info">
+                    <div class="group-info-cards">
+                        <div class="group-info-card">
+                            <div class="info-card-value">12</div>
+                            <div class="info-card-label">Miembros</div>
+                        </div>
+                        <div class="group-info-card">
+                            <div class="info-card-value">$10</div>
+                            <div class="info-card-label">Apuesta</div>
+                        </div>
+                    </div>
+                    <div class="group-rules-card">
+                        <h3>📜 Reglas</h3>
+                        <p>El ganador se lleva el pozo total. Predicciones cerradas 1 hora antes del partido.</p>
+                    </div>
+                    <button class="btn-primary full-width" onclick="shareGroup()">📤 Invitar Miembros</button>
+                </div>
+                <div class="section">
+                    <h3>Ranking del Grupo</h3>
+                    <div id="groupDetailRanking"></div>
+                </div>
+            </div>
+
+            <!-- Create Group View -->
+            <div id="createGroupView" class="view">
+                <div class="subview-header">
+                    <button class="back-btn" onclick="switchView('groups')">← Volver</button>
+                    <h2>Crear Nuevo Grupo</h2>
+                </div>
+                <div class="create-group-form">
+                    <div class="form-group">
+                        <label>Nombre del Grupo</label>
+                        <input type="text" class="form-input" placeholder="Ej: Amigos del Fútbol" id="groupName">
+                    </div>
+                    <div class="form-group">
+                        <label>Descripción (opcional)</label>
+                        <textarea class="form-input" rows="3" placeholder="Describe tu grupo..." id="groupDesc"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Evento</label>
+                        <select class="form-input" id="groupEvent">
+                            <option value="mundial2026">Copa Mundial 2026</option>
+                            <option value="eurocopa2024">Eurocopa 2024</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Apuesta Amistosa (opcional)</label>
+                        <input type="number" class="form-input" placeholder="$0" id="groupBet">
+                    </div>
+                    <div class="form-group">
+                        <label>Reglas del Grupo (opcional)</label>
+                        <textarea class="form-input" rows="4" placeholder="Define las reglas..." id="groupRules"></textarea>
+                    </div>
+                    <button class="btn-primary full-width" onclick="createGroup()">Crear Grupo</button>
+                </div>
+            </div>
+
+            <!-- Notifications View -->
+            <div id="notificationsView" class="view">
+                <div class="view-header">
+                    <h2>Notificaciones</h2>
+                </div>
+                <div id="notificationsList"></div>
+            </div>
+
+            <!-- Settings View -->
+            <div id="settingsView" class="view">
+                <div class="view-header">
+                    <h2>Configuración</h2>
+                </div>
+                <div class="settings-content">
+                    <div class="settings-section">
+                        <h3>Cuenta</h3>
+                        <div class="settings-item">
+                            <span>Email</span>
+                            <span class="settings-value">juan@example.com</span>
+                        </div>
+                        <div class="settings-item">
+                            <span>Cambiar Contraseña</span>
+                            <span class="settings-arrow">→</span>
+                        </div>
+                    </div>
+                    <div class="settings-section">
+                        <h3>Notificaciones</h3>
+                        <div class="settings-item">
+                            <span>Notificaciones Push</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="settings-item">
+                            <span>Notificaciones por Email</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="settings-section">
+                        <h3>Preferencias</h3>
+                        <div class="settings-item">
+                            <span>Idioma</span>
+                            <span class="settings-value">Español</span>
+                        </div>
+                        <div class="settings-item">
+                            <span>Tema</span>
+                            <span class="settings-value">Oscuro</span>
+                        </div>
+                    </div>
+                    <button class="btn-secondary full-width" style="margin-top: 24px;">Cerrar Sesión</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="#" class="nav-item active" data-view="home">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Inicio</span>
+            </a>
+            <a href="#" class="nav-item" data-view="predictions">
+                <span class="nav-icon">🎯</span>
+                <span class="nav-label">Predicciones</span>
+            </a>
+            <a href="#" class="nav-item" data-view="groups">
+                <span class="nav-icon">👥</span>
+                <span class="nav-label">Grupos</span>
+            </a>
+            <a href="#" class="nav-item" data-view="ranking">
+                <span class="nav-icon">🏆</span>
+                <span class="nav-label">Ranking</span>
+            </a>
+            <a href="#" class="nav-item" data-view="profile">
+                <span class="nav-icon">👤</span>
+                <span class="nav-label">Perfil</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Match Prediction Modal -->
+    <div id="predictionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Hacer Predicción</h3>
+                <button class="modal-close" id="closeModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="match-info">
+                    <div class="match-teams-small">
+                        <span>🇪🇸 España</span>
+                        <span>VS</span>
+                        <span>Francia 🇫🇷</span>
+                    </div>
+                    <p class="match-datetime">Hoy, 20:00</p>
+                </div>
+                <div class="prediction-options">
+                    <button class="prediction-btn" data-prediction="home">
+                        <span class="prediction-team">España</span>
+                        <span class="prediction-odds">2.1</span>
+                    </button>
+                    <button class="prediction-btn" data-prediction="draw">
+                        <span class="prediction-team">Empate</span>
+                        <span class="prediction-odds">3.2</span>
+                    </button>
+                    <button class="prediction-btn" data-prediction="away">
+                        <span class="prediction-team">Francia</span>
+                        <span class="prediction-odds">2.8</span>
+                    </button>
+                </div>
+                <button class="btn-primary full-width" id="confirmPrediction">Confirmar Predicción</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
